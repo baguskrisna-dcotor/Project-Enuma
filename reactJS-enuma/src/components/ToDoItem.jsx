@@ -1,14 +1,21 @@
 function ToDoItem({ task }) {
-  return ( <>
-  <div id="App" className="tugas">
-  <input type="checkbox" />
-   <p> {task} </p>
-   <div className="button-container">
-<button class="edit" id="editTaskButton" type="button" aria-label="Edit Task"> Edit</button>
-  <button class="delete" id="AddTaskButton" type="button" aria-label="Add Task">Delete
-  </button>
-   </div>
+  const label = typeof task === 'object'
+    ? task.description ?? task.task ?? task.title ?? ''
+    : String(task);
 
-</div> </> );
+  return (
+    <div className="tugas">
+      <input type="checkbox" />
+      <p>{label}</p>
+      <div className="button-container">
+        <button className="edit" type="button" aria-label="Edit Task">
+          Edit
+        </button>
+        <button className="delete" type="button" aria-label="Delete Task">
+          Delete
+        </button>
+      </div>
+    </div>
+  );
 }
 export default ToDoItem;

@@ -16,14 +16,17 @@ function ToDoForm({ onAddTask }) {
             <h1>To Do List</h1>
             <p> Add your tasks below and manage them easily!</p>
             <form onSubmit={submit}>
-                <input
-                    value={task}
-                    onChange={(e) => setTask(e.target.value)}
-                    type="text"
-                    placeholder="Add Task"
-                    aria-label="Add Task"
-                />
-                <button type="submit">add</button>
+                <div className="input-container">
+                    <input
+                        className="input"
+                        value={task}
+                        onChange={(e) => setTask(e.target.value)}
+                        type="text"
+                        placeholder="Add Task"
+                        aria-label="Add Task"
+                    />
+                    <button className="add" type="submit">Add</button>
+                </div>
             </form>
         </div>
     );
